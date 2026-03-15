@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrustCheck – Review Analyzer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-text">
+          <div class="badge">DTI Project</div>
+          <h1>TrustCheck</h1>
+          <p>
+            Independent fake review detection built for transparency. Drop a review
+            below and get a trust score in seconds.
+          </p>
+        </div>
+        <div class="hero-card">
+          <h3>Quick Facts</h3>
+          <ul>
+            <li>Model: TF-IDF + Logistic Regression</li>
+            <li>Signals: text + rating features</li>
+            <li>Output: label + trust score</li>
+          </ul>
+        </div>
+      </header>
+
+      <section class="panel">
+        <h2>Analyze a Review</h2>
+        <form class="form" method="POST" action="/analyze">
+          <label>
+            Product ID
+            <input name="product_id" placeholder="P1001" required />
+          </label>
+          <label>
+            Reviewer ID
+            <input name="reviewer_id" placeholder="U42" required />
+          </label>
+          <label>
+            Rating (1-5)
+            <input name="rating" type="number" min="1" max="5" value="4" required />
+          </label>
+          <label class="span-2">
+            Review text
+            <textarea name="review_text" rows="4" required></textarea>
+          </label>
+          <button type="submit">Analyze</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Reviews</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Reviewer</th>
+                <th>Rating</th>
+                <th>Prediction</th>
+                <th>Trust</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for r in reviews %}
+              <tr>
+                <td>{{ r["product_id"] }}</td>
+                <td>{{ r["reviewer_id"] }}</td>
+                <td>{{ r["rating"] }}</td>
+                <td>{{ r["predicted_label"] or "pending" }}</td>
+                <td>
+                  {% if r["trust_score"] is not none %}
+                    {{ "%.2f"|format(r["trust_score"]) }}
+                  {% else %}
+                    -
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="footer">
+        Built by Team TrustCheck for CSET210 DTI.
+      </footer>
+    </div>
+  </body>
+</html>

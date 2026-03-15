@@ -1,0 +1,25 @@
+product_id,reviewer_id,rating,review_text,label
+P1001,U01,5,"Absolutely love this kettle. Heats fast and looks good on my counter.",genuine
+P1001,U02,5,"Best kettle ever!!! BUY NOW!!!",fake
+P1002,U03,1,"Stopped working after a week. Very disappointed.",genuine
+P1002,U04,5,"This is the most amazing blender I have ever used. Perfect results every time.",fake
+P1003,U05,4,"Good value for the price, nothing fancy but it works.",genuine
+P1003,U06,5,"Outstanding quality, premium feel, five stars all the way!",fake
+P1004,U07,2,"The straps are weak and the zipper got stuck.",genuine
+P1004,U08,5,"Incredible bag, luxury brand vibes, must have!",fake
+P1005,U09,3,"It is okay. The sound is a bit tinny but usable.",genuine
+P1005,U10,5,"Superb speakers, crystal clear sound, buy it today!",fake
+P1006,U11,4,"Setup took 10 minutes and it has been stable so far.",genuine
+P1006,U12,5,"Fastest router ever, unbeatable speed, A++++",fake
+P1007,U13,1,"Arrived broken. Seller refunded quickly though.",genuine
+P1007,U14,5,"Love love love this camera. Perfect in every way.",fake
+P1008,U15,4,"Battery life is decent, around 6 hours for me.",genuine
+P1008,U16,5,"Five stars. Everyone should buy this immediately!!!",fake
+P1009,U17,2,"The material feels cheap and the fit is off.",genuine
+P1009,U18,5,"Premium build, elite comfort, best purchase!",fake
+P1010,U19,3,"Average phone case. Protects fine but scratches easily.",genuine
+P1010,U20,5,"Truly the best case on the market, unbelievable quality!",fake
+P1011,U21,4,"Keyboard is quiet and comfortable for long typing.",genuine
+P1011,U22,5,"Amazing keyboard!!! Professional gamers only!",fake
+P1012,U23,2,"Mouse wheel started slipping after a month.",genuine
+P1012,U24,5,"Top-tier mouse with flawless performance!",fake
